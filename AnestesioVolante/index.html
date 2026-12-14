@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AnestesioVolante" />
+  <meta name="description" content="Prontuário Anestésico Veterinário offline-first: avaliação pré-anestésica, ASA, cálculo de fármacos, monitor em tempo real com gráfico e exportação PDF/DOCX." />
+
+  <title>AnestesioVolante — Anestesiologia Veterinária</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="app-brand">
+          <div class="app-brand-logo" aria-hidden="true">
+            <img src="./icons/icon.svg" alt="" width="28" height="28" style="border-radius:6px;" />
+          </div>
+          <div class="app-brand-text">
+            <span class="app-title" id="header-brand-title">AnestesioVolante</span>
+            <span class="app-subtitle" id="header-anesthetist-sub">Anestesia Vet Offline</span>
+          </div>
+        </div>
+        <div class="app-header-actions">
+          <span class="offline-badge" id="offline-status-badge" title="Funciona 100% offline no dispositivo">
+            <span class="offline-badge-dot"></span>
+            <span id="offline-status-text">Offline Ready</span>
+          </span>
+          <button type="button" class="btn btn-icon btn-ghost" id="btn-open-settings" title="Configurações do Anestesista" aria-label="Configurações" style="color:var(--text-primary);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Active Patient Sticky Strip -->
+      <div class="patient-banner" id="active-patient-banner"></div>
+
+      <!-- Tab 1: Pacientes & Fichas -->
+      <section class="tab-panel active" id="tab-pacientes" aria-label="Pacientes"></section>
+
+      <!-- Tab 2: Avaliação Pré-Anestésica & ASA -->
+      <section class="tab-panel" id="tab-pre" aria-label="Avaliação Pré-Anestésica"></section>
+
+      <!-- Tab 3: Protocolo de Fármacos (MPA, Indução, Infusão, Manutenção) -->
+      <section class="tab-panel" id="tab-farmacos" aria-label="Fármacos"></section>
+
+      <!-- Tab 4: Monitoramento Transoperatório & Gráfico em Tempo Real -->
+      <section class="tab-panel" id="tab-monitor" aria-label="Monitoramento"></section>
+
+      <!-- Tab 5: Exportação PDF/DOCX & Farmácia -->
+      <section class="tab-panel" id="tab-exportar" aria-label="Exportar e Farmácia"></section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Abas) -->
+    <nav class="bottom-nav no-print" aria-label="Navegação principal">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-item active" data-tab="pacientes">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            <path d="M9 14l2 2 4-4"></path>
+          </svg>
+          <span class="nav-label">Pacientes</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="pre">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+            <path d="M12 5.36V12l3 3"></path>
+          </svg>
+          <span class="nav-label">Pré-Anest.</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="farmacos">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2l4 4"></path>
+            <path d="M17 7l3-3"></path>
+            <path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path>
+            <path d="M9 11l4 4"></path>
+            <path d="M5 19l-3 3"></path>
+          </svg>
+          <span class="nav-label">Fármacos</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="monitor">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span class="nav-label">Monitor</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="exportar">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M12 18v-6"></path>
+            <path d="M9 15l3 3 3-3"></path>
+          </svg>
+          <span class="nav-label">Exportar</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Modal / Bottom Sheet Reusable Container -->
+  <div class="modal-backdrop no-print" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Detalhes</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="modal-close-btn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container no-print" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts 100% Locais (Ordem Estrita, Sem ES Modules) -->
+  <script defer src="./js/data/drugs-db.js"></script>
+  <script defer src="./js/core/calculators.js"></script>
+  <script defer src="./js/core/storage.js"></script>
+  <script defer src="./js/modules/monitor-chart.js"></script>
+  <script defer src="./js/modules/zip-builder.js"></script>
+  <script defer src="./js/modules/export-docx.js"></script>
+  <script defer src="./js/modules/export-pdf.js"></script>
+  <script defer src="./js/modules/ui-views.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

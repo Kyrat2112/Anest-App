@@ -1,0 +1,318 @@
+/* ==========================================================================
+   AnestesioVolante - Theme & Design Tokens (Design Híbrido Inteligente)
+   100% Offline | Zero CDNs externos | Fontes nativas do sistema
+   ========================================================================== */
+
+:root {
+  /* Tipografia do Sistema */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Paleta Clínica Clara (Padrão) */
+  --color-primary: #0F766E;
+  --color-primary-hover: #0D9488;
+  --color-primary-light: #14B8A6;
+  --color-primary-dark: #115E59;
+  --color-primary-soft: #F0FDFA;
+  --color-primary-tint: #CCFBF1;
+
+  --color-secondary: #0284C7;
+  --color-secondary-hover: #0369A1;
+  --color-secondary-light: #38BDF8;
+  --color-secondary-soft: #E0F2FE;
+
+  /* Superfícies & Fundos */
+  --bg-app: #F4F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-muted: #EEF2F6;
+
+  /* Bordas */
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-focus: #0F766E;
+
+  /* Textos */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Semântica Clínica */
+  --color-success: #16A34A;
+  --color-success-soft: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-soft: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-soft: #FEE2E2;
+  --color-info: #0284C7;
+  --color-info-soft: #E0F2FE;
+
+  /* Cores Neon Médicas - Parâmetros Vitais */
+  --vital-hr: #22C55E;
+  --vital-spo2: #38BDF8;
+  --vital-bp: #F43F5E;
+  --vital-etco2: #FACC15;
+  --vital-rr: #A78BFA;
+  --vital-temp: #FB923C;
+
+  /* Tokens do Modo Monitor Escuro */
+  --monitor-bg: #090D16;
+  --monitor-card: #111827;
+  --monitor-card-elevated: #161F30;
+  --monitor-border: #1F2937;
+  --monitor-text: #F8FAFC;
+  --monitor-text-muted: #94A3B8;
+
+  /* Sombras Sutis */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  /* Raios & Dimensões Mobile-First */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  --header-height: 60px;
+  --bottom-nav-height: 68px;
+  --container-max: 680px;
+  --touch-min: 44px;
+
+  /* Safe Areas (iOS / Android Notch) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Z-index layers */
+  --z-header: 100;
+  --z-nav: 100;
+  --z-fab: 110;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* Transições */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Modo Monitor Multiparamétrico Escuro (.monitor-theme)
+   Ativado na aba Monitor Ao Vivo ou no container do monitor
+   ========================================================================== */
+.monitor-theme,
+.monitor-dark-mode {
+  --bg-app: var(--monitor-bg);
+  --bg-surface: var(--monitor-card);
+  --bg-elevated: var(--monitor-card-elevated);
+  --bg-subtle: #0F172A;
+  --bg-muted: #1E293B;
+
+  --border-color: var(--monitor-border);
+  --border-strong: #334155;
+  --border-focus: #14B8A6;
+
+  --text-primary: var(--monitor-text);
+  --text-secondary: #CBD5E1;
+  --text-muted: var(--monitor-text-muted);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.5);
+
+  background-color: var(--monitor-bg);
+  color: var(--monitor-text);
+  color-scheme: dark;
+}
+
+/* Adaptação automática do App Shell quando body ou root estiver em .monitor-theme */
+body.monitor-theme {
+  background-color: var(--monitor-bg);
+  color: var(--monitor-text);
+}
+
+body.monitor-theme .app-header {
+  background-color: rgba(9, 13, 22, 0.94);
+  border-bottom-color: var(--monitor-border);
+  color: var(--monitor-text);
+}
+
+body.monitor-theme .bottom-nav {
+  background-color: rgba(17, 24, 39, 0.96);
+  border-top-color: var(--monitor-border);
+}
+
+body.monitor-theme .nav-item {
+  color: var(--monitor-text-muted);
+}
+
+body.monitor-theme .nav-item.active {
+  color: var(--vital-hr);
+}
+
+/* ==========================================================================
+   Badges de Classificação de Risco ASA (Veterinária)
+   ========================================================================== */
+.asa-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.asa-1 {
+  background-color: #DCFCE7;
+  color: #166534;
+  border-color: #86EFAC;
+}
+
+.asa-2 {
+  background-color: #CCFBF1;
+  color: #0F766E;
+  border-color: #5EEAD4;
+}
+
+.asa-3 {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border-color: #FCD34D;
+}
+
+.asa-4 {
+  background-color: #FFEDD5;
+  color: #C2410C;
+  border-color: #FDBA74;
+}
+
+.asa-5 {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+}
+
+.asa-e {
+  background-color: #F5D0FE;
+  color: #86198F;
+  border-color: #E879F9;
+  box-shadow: 0 0 0 1px rgba(190, 24, 93, 0.18);
+}
+
+/* Quando usada em modo escuro ou chip selecionado */
+.monitor-theme .asa-1 {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: #4ADE80;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.monitor-theme .asa-2 {
+  background-color: rgba(20, 184, 166, 0.18);
+  color: #2DD4BF;
+  border-color: rgba(20, 184, 166, 0.45);
+}
+
+.monitor-theme .asa-3 {
+  background-color: rgba(250, 204, 21, 0.16);
+  color: #FACC15;
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.monitor-theme .asa-4 {
+  background-color: rgba(251, 146, 60, 0.18);
+  color: #FB923C;
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+.monitor-theme .asa-5 {
+  background-color: rgba(244, 63, 94, 0.18);
+  color: #FB7185;
+  border-color: rgba(244, 63, 94, 0.45);
+}
+
+.monitor-theme .asa-e {
+  background-color: rgba(217, 70, 239, 0.2);
+  color: #F0ABFC;
+  border-color: rgba(217, 70, 239, 0.55);
+}
+
+/* ==========================================================================
+   Impressão Limpa (@media print)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body,
+  .monitor-theme,
+  .monitor-dark-mode {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    color-scheme: light !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .app-header,
+  .bottom-nav,
+  .fab,
+  .fab-container,
+  .toast-container,
+  .modal-backdrop,
+  .no-print,
+  button,
+  .btn,
+  .chip-group.no-print {
+    display: none !important;
+  }
+
+  .app-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card,
+  .drug-phase-card,
+  .vital-tile,
+  .timeline-item {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .vital-value {
+    color: #0F172A !important;
+  }
+
+  .chart-wrapper canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

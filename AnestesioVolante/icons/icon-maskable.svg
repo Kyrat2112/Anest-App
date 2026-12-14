@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AnestesioVolante Maskable Icon">
+  <defs>
+    <linearGradient id="bgMaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#115E59"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="ecgMaskGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background for adaptive maskable safe zone -->
+  <rect width="512" height="512" fill="url(#bgMaskGrad)"/>
+
+  <!-- Artwork scaled within central 80% safe zone -->
+  <g transform="translate(256, 256) scale(0.76) translate(-256, -256)">
+    <!-- Stethoscope / Heart Silhouette -->
+    <path d="M256 408
+             C 256 408, 108 318, 108 202
+             C 108 144, 152 104, 202 104
+             C 230 104, 248 118, 256 134
+             C 264 118, 282 104, 310 104
+             C 360 104, 404 144, 404 202
+             C 404 268, 356 328, 310 368"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="26"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.96"/>
+
+    <circle cx="176" cy="112" r="11" fill="#5EEAD4"/>
+    <circle cx="336" cy="112" r="11" fill="#5EEAD4"/>
+
+    <!-- Stethoscope Chestpiece -->
+    <circle cx="294" cy="382" r="32" fill="#0F766E" stroke="#FFFFFF" stroke-width="15"/>
+    <circle cx="294" cy="382" r="12" fill="#5EEAD4"/>
+
+    <!-- ECG Waveform -->
+    <path d="M 118 242
+             L 178 242
+             L 196 220
+             L 212 242
+             L 228 242
+             L 242 276
+             L 264 166
+             L 284 294
+             L 302 242
+             L 322 242
+             C 332 224, 348 224, 358 242
+             L 396 242"
+          fill="none"
+          stroke="url(#ecgMaskGlow)"
+          stroke-width="17"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Discreet Paw Print -->
+    <g fill="#CCFBF1" fill-opacity="0.94" transform="translate(256, 178)">
+      <ellipse cx="0" cy="12" rx="15" ry="11"/>
+      <ellipse cx="-18" cy="-4" rx="5.5" ry="7.5" transform="rotate(-18 -18 -4)"/>
+      <ellipse cx="-6.5" cy="-12" rx="5" ry="7.5" transform="rotate(-6 -6.5 -12)"/>
+      <ellipse cx="6.5" cy="-12" rx="5" ry="7.5" transform="rotate(6 6.5 -12)"/>
+      <ellipse cx="18" cy="-4" rx="5.5" ry="7.5" transform="rotate(18 18 -4)"/>
+    </g>
+  </g>
+</svg>
